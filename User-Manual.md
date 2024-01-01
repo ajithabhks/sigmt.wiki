@@ -42,7 +42,7 @@ Third edit is required to control data selection tools. The highlighted portions
 
 The user can define parameters such as FFT length, parzen radius, mahalanobis distance for impedance calculation, mahalanobis distance for tipper calculation. The configuration file is shown in the Figure X. Keep FFT_Length and parzen_radius as 0 to choose default values. Or else, provide values as per the need.
 
-# An example
+# Example
 ## Running the program
 
 I am showing an example of processing here. Give the sites folder path in 'main_script.py' file and run the code as in the Figure X.
@@ -54,3 +54,23 @@ Then all measurements in the selected site will be displayed. Give the measureme
 Then some details about the measurement such as sampling frequency, coil numbers, length of time series, window length, and number of windows will be displayed (Figure X). Then the processing will be started.
 
 After completing the processing, figure showing apparent resistivity and phase curves, coherency values and tipper data will be plotted and can be seen in `Plots' section (Figure X).
+
+## Creating EDI file
+
+The data is processed band wise. After completing processing for all measurements, the data should be joined to create the EDI files. One site may have many measurements. So, we have to save data in text files.
+
+Create a folder anywhere. For example, a folder named `Outputs' (as in Figure X). Inside that folder, make a folder with site name. Create a folder named 'bands' inside site folder (Figure X).
+
+Now come to Spyder and open 'write2file.py' script. Give the path to bands folder in the variable 'f'. Give sampling frequency as file name. For example '4096Hz.txt'. Select all script lines using 'Ctrl+A' and right click. Select 'Run section or current line' (Figure X).
+
+Now save header information to a file in site output folder. It is required for EDI file creation. Open 'write2edi-header.py' file and give path to sites folder (output) in variable 'f'. Select all lines, right click and select 'Run section or current line' (Figure X).
+
+After executing processing for a measurement, always close `Console' (Figure X).
+
+Similarly, I processed for 1024 Hz measurement and save data in bands folder of KL33A. Now the measurement data can be seen in the folder (Figure X). Create a text file named 'all.txt'.
+
+Copy the data from 4096Hz.txt file and 1024Hz.txt file to all.txt as in Figure X. Always keep higher frequency data in the top.
+
+Now, again go to Spyder and open 'write2edi-data.py' file. Give file path to 'all.txt' and path of sites folder in variables 'edifilname' and 'f' (Figure X).
+
+Now, two files are existing in sites folder (Figure X). Copy data in the file KL33A-DATA.edi to the end of header information in KL33A-HEADER.edi file (Figure X). Please correct `NFREQ' variable with actual number of frequencies in the data (Figure X). Now, KL33A-HEADER.edi is a standard EDI file ready to use.
