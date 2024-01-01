@@ -6,7 +6,7 @@ SigMT is a python package designed for the processing of the raw magnetotelluric
 
 # Supported file formats
 
-* .ats file format by Metronix Geophysics. Tested with MFS06e coils. 
+* .ats files by Metronix Geophysics. Tested with MFS06e coils. 
 
 # Getting started
 
