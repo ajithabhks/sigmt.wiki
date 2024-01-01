@@ -17,3 +17,40 @@ After installation of Anaconda, you can check in Anaconda Navigator (Figure X) w
 Once Anaconda and Spyder is ready, you can download the SigMT package as zip from GitHub (Figure X). Extract the compressed folder to your local drive. Then open 'Spyder IDE', select Projects and click `Open Project' (Figure X).
 
 Navigate to extracted SigMT project folder and select it. Now you are in SigMT package and all set to start processing your MT data!!
+
+# Overview of the package
+
+The file 'main_script.py' is the file you need to run the package for single site processing. But, if you need to carry out Remote reference, please use 'main_script_RR.py' file.
+
+The files such as mtproc.py, mtprocRR.py, var.py, mahaDist.py, data_sel.py, tipper.py are written to perform different tasks in package and need not to be edited.
+
+I suggest editing of main_script.py, main_script_RR.py and config.py as per your needs. The more description of these files are given below.
+
+First of all, create a project folder and copy all your MT sites in it (as in Figure X).
+
+The measurements should be in the site folder as in Figure X. There should not be any other extra folders inside the site folder.
+
+There are three places, code can be modified in 'main_script.py' and 'main_script_RR.py' files to provide site folder path, decimation and data selection constraints.
+
+First edit is required to provide the sites folder path. Copy the location of folder where sites are kept and copy to the variable 'project_path' as in Figure X.
+
+Second edit is required in case you require decimation. The highlighted portions in Figure X is written to perform decimation. Keep `dflag' 1 if you need to used decimation, else always keep 0. Suppose you need to decimate the data sampled at 32 Hz. If you use [8,4], then the data will be first decimated to 32/8 = 4 Hz, then 4/4 = 1 Hz. So, the output will be 1 Hz. Direct decimation using [32] is not recommended. If you used [8,8,4], the data will be decimated to 0.125 Hz. Similarly, you can decimate to any sampling frequencies.
+
+Third edit is required to control data selection tools. The highlighted portions in Figure X is written to perform data selection. Coherency threshold and polarization direction based selections are included in the package. More detailed description is given in section X.
+
+# Setting of parameters
+
+The user can define parameters such as FFT length, parzen radius, mahalanobis distance for impedance calculation, mahalanobis distance for tipper calculation. The configuration file is shown in the Figure X. Keep FFT_Length and parzen_radius as 0 to choose default values. Or else, provide values as per the need.
+
+# An example
+## Running the program
+
+I am showing an example of processing here. Give the sites folder path in 'main_script.py' file and run the code as in the Figure X.
+
+Once we run the program, the names of all sites will be displayed in the console (Figure X). Then enter the site name to be processed and click `Enter'.
+
+Then all measurements in the selected site will be displayed. Give the measurement number as input. For example, I selected number 16 for the processing in Figure X.
+
+Then some details about the measurement such as sampling frequency, coil numbers, length of time series, window length, and number of windows will be displayed (Figure X). Then the processing will be started.
+
+After completing the processing, figure showing apparent resistivity and phase curves, coherency values and tipper data will be plotted and can be seen in `Plots' section (Figure X).
