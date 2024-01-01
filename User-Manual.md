@@ -47,13 +47,13 @@ The user can define parameters such as FFT length, parzen radius, mahalanobis di
 
 I am showing an example of processing here. Give the sites folder path in 'main_script.py' file and run the code as in the Figure X.
 
-Once we run the program, the names of all sites will be displayed in the console (Figure X). Then enter the site name to be processed and click `Enter'.
+Once we run the program, the names of all sites will be displayed in the console (Figure X). Then enter the site name to be processed and click 'Enter'.
 
 Then all measurements in the selected site will be displayed. Give the measurement number as input. For example, I selected number 16 for the processing in Figure X.
 
 Then some details about the measurement such as sampling frequency, coil numbers, length of time series, window length, and number of windows will be displayed (Figure X). Then the processing will be started.
 
-After completing the processing, figure showing apparent resistivity and phase curves, coherency values and tipper data will be plotted and can be seen in `Plots' section (Figure X).
+After completing the processing, figure showing apparent resistivity and phase curves, coherency values and tipper data will be plotted and can be seen in 'Plots' section (Figure X).
 
 ## Creating EDI file
 
