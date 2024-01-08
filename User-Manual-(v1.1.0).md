@@ -1,5 +1,16 @@
 **[Page under construction]**
 
+# Requirements
+
+Tested with:
+
+* Python: 3.11.5
+* numpy: 1.24.3
+* pandas: 2.0.3
+* matplotlib: 3.7.2
+* scipy: 1.11.1
+* scikit-learn: 1.3.0
+
 # Introduction
 
 SigMT is a python package designed for the processing of the raw magnetotelluric (MT) data to obtain the MT impedance and tipper estimates. It works in an automated way, so that manual time series inspection and editing are not required. Mahalanobis based data selection tool is implemented in the package to avoid the manual editing of time series. The final impedance estimation is done using the robust estimation method. Different data selection tools such as coherency threshold, polarization direction are included in this package. At present, only `.ats' file formats by Metronix Geophysics is supported.
