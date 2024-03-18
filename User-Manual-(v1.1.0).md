@@ -17,7 +17,7 @@ SigMT is a python package designed for the processing of the raw magnetotelluric
 
 # Supported file formats
 
-* .ats files by Metronix Geophysics. Tested with MFS06e coils. 
+* .ats files by Metronix Geophysics. Works with MFS06e coils. Need to edit calibration function if you are using MFS07e coils. 
 
 # Getting started
 
@@ -85,3 +85,23 @@ Copy the data from 4096Hz.txt file and 1024Hz.txt file to all.txt as in Figure X
 Now, again go to Spyder and open 'write2edi-data.py' file. Give file path to 'all.txt' and path of sites folder in variables 'edifilname' and 'f' (Figure X).
 
 Now, two files are existing in sites folder (Figure X). Copy data in the file KL33A-DATA.edi to the end of header information in KL33A-HEADER.edi file (Figure X). Please correct `NFREQ' variable with actual number of frequencies in the data (Figure X). Now, KL33A-HEADER.edi is a standard EDI file ready to use.
+
+## Data selection tools
+
+In Figure X, we can see the data selection tools part of package. If ctflag is 1, the coherency threshold will be activated. The coherency threshold value can be provide in `CohTre' variable. You can see the coherency values for each target frequency using the `plot-coherency.py' script. Give Z_all = bandavg.get('Zxy_single') to see coherency of xy component and Z_all = bandavg.get(`Zyx_single') for yx component. Once you run the script, coherency plots will be displayed for each target frequency as in Figure X. By analyzing the values in the figure, you can set a coherency threshold value. In this latest update of the SigMT, we have added the adaptive coherency threshold selection. That means, you have to define at least how much data should left after applying coherency threshold. So, you have to give the minimum percentage of data required in the variable `minpercent'.
+
+I will explain how it works. Let's consider a dataset comprising 100 time windows. Among these, only 10 exhibit a coherency value greater than 0.9. So, if we set `CohTre=0.9' and `minpercent=20', the program will autonomously decrement the `CohTre' value by 0.01 until reaches a threshold where at least 20 time windows having that `CohTre' value. In essence, this ensures that 20% (`minpercent') of the total data is available, preventing the program from terminating due to an insufficient number of time windows for subsequent computations.
+
+As similar in the case of coherency threshold, run scripts in 'plot-pd.py' to plot polarization directions for each time window for all target frequencies (Figure X). The top panel in the plot shows magnetic polarization directions and bottom panel shows electric polarization directions. Analyzing the plots, we can identify the polarized segments. Polarization directions can be selected in two ways. 
+
+We can select a range of polarization direction to be discarded in the case 1. If we give 'pdflag = 1', 'pdlim = [-10,10]', and 'alpha = alpha_degE', all time windows with electric polarization direction values from -10 to 10 will be discarded. Use either magnetic polarization direction ('alpha_degH') or electric polarization direction (`alpha_degE') at a time (as in Figure X). Keep 'pdflag = 0', when polarization direction based selection is not required.
+
+Next is to mask time windows, give a range of time windows to be discarded in this case. In the example (Figure X), the time windows between 0 and 40 (`timewindow_limits = [0,40]') will be discarded from processing.
+
+`mwflag' should be 1 to perform the tasks.
+
+Once data selection constraints are set, just run a part of code as highlighted (to end of the script) in Figure X.
+
+## Remote reference
+
+The remote reference can be done similar as above example. But run 'main_script_RR.py' file. First you have to enter the site you need to process and enter the measurement number. Then enter the remote site name and measurement number.
