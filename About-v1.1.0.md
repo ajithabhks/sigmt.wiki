@@ -11,3 +11,4 @@ Tested with:
 
 # About
 
+The SigMT v1 is a collection of python scripts which can be used to process the magnetotelluric data processing. I am planning for a new version (v2) of SigMT, which will be a proper python package. This version of the SigMT will be archived as a release in GitHub.
